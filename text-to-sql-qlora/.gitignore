@@ -1,0 +1,15 @@
+# Python & environment
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store
+
+# Generated data & model artifacts
+data/
+outputs/
+*.safetensors
+*.bin
+*.pt
+*.pth

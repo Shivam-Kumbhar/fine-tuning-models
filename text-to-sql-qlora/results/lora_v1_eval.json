@@ -1,0 +1,709 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "outputs/sql-lora-v1",
+  "total": 100,
+  "exact_match_pct": 60.0,
+  "valid_sql_pct": 97.0,
+  "results": [
+    {
+      "question": "Schema:\nCREATE TABLE table_2528382_1 (movie_album VARCHAR, song VARCHAR)\n\nQuestion: In which album can Dil De De Nahin Nahin Dil Le Le be found?",
+      "expected": "SELECT movie_album FROM table_2528382_1 WHERE song = \"Dil De De Nahin Nahin Dil Le Le\"",
+      "generated": "SELECT movie_album FROM table_2528382_1 WHERE song = \"Dil De De Nahin Nahin Dil Le Le\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_58 (_2013_projection VARCHAR, july_1 VARCHAR, rank VARCHAR)\n\nQuestion: How many July 1, 2013 projections have a Rank of 27?",
+      "expected": "SELECT COUNT(july_1), _2013_projection FROM table_name_58 WHERE rank = \"27\"",
+      "generated": "SELECT COUNT(_2013_projection) FROM table_name_58 WHERE july_1 = \"jul-1\" AND rank = \"27\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_62 (chassis VARCHAR, rounds VARCHAR, driver VARCHAR)\n\nQuestion: What is the name of the Chassis of Diver Maria Teresa de Filippis in round 1?",
+      "expected": "SELECT chassis FROM table_name_62 WHERE rounds = \"1\" AND driver = \"maria teresa de filippis\"",
+      "generated": "SELECT chassis FROM table_name_62 WHERE rounds = \"round 1\" AND driver = \"diver maria teresa de filippis\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_59 (purpose VARCHAR, freq_currently VARCHAR)\n\nQuestion: What is the Purpose of the Callsign with a Freq currently of 4gld?",
+      "expected": "SELECT purpose FROM table_name_59 WHERE freq_currently = \"4gld\"",
+      "generated": "SELECT purpose FROM table_name_59 WHERE freq_currently = \"4gld\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_63 (result VARCHAR, award VARCHAR)\n\nQuestion: What was the result for the Bafta Tv award?",
+      "expected": "SELECT result FROM table_name_63 WHERE award = \"bafta tv award\"",
+      "generated": "SELECT result FROM table_name_63 WHERE award = \"bafta tv\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_61 (leading_scorer VARCHAR, home VARCHAR)\n\nQuestion: What is the name of the Leading scorer when the Home was the Trail blazers?",
+      "expected": "SELECT leading_scorer FROM table_name_61 WHERE home = \"trail blazers\"",
+      "generated": "SELECT leading_scorer FROM table_name_61 WHERE home = \"trail blazers\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_14962287_1 (fa_cup VARCHAR, total VARCHAR)\n\nQuestion: which fa cups had a total of 565 (7)?",
+      "expected": "SELECT fa_cup FROM table_14962287_1 WHERE total = \"565 (7)\"",
+      "generated": "SELECT COUNT(fa_cup) FROM table_14962287_1 WHERE total = \"565 (7)\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_32 (head_of_household VARCHAR, married_filing_jointly_or_qualified_widow_er_ VARCHAR)\n\nQuestion: Name the head of household for married filing jointly or qualified widow(er) being $137,051\u2013$208,850",
+      "expected": "SELECT head_of_household FROM table_name_32 WHERE married_filing_jointly_or_qualified_widow_er_ = \"$137,051\u2013$208,850\"",
+      "generated": "SELECT head_of_household FROM table_name_32 WHERE married_filing_jointly_or_qualified_widow_er_ = \"$137,051\u2013$208,850\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_59 (place VARCHAR, to_par VARCHAR, score VARCHAR)\n\nQuestion: What is the place with a to par of E and a score of 69-69-72=210?",
+      "expected": "SELECT place FROM table_name_59 WHERE to_par = \"e\" AND score = 69 - 69 - 72 = 210",
+      "generated": "SELECT place FROM table_name_59 WHERE to_par = \"e\" AND score = \"69 - 69 - 72 = 210\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_17881033_1 (division_east VARCHAR, division_north VARCHAR)\n\nQuestion: what is the division east when division north was milano",
+      "expected": "SELECT division_east FROM table_17881033_1 WHERE division_north = \"Milano\"",
+      "generated": "SELECT division_east FROM table_17881033_1 WHERE division_north = \"Milano\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_15 (total INTEGER, silver VARCHAR, bronze VARCHAR)\n\nQuestion: Can you tell me the average Total that has the Silver larger than 1, and the Bronze smaller than 8?",
+      "expected": "SELECT AVG(total) FROM table_name_15 WHERE silver > 1 AND bronze < 8",
+      "generated": "SELECT AVG(total) FROM table_name_15 WHERE silver > 1 AND bronze < 8",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_21 (loss VARCHAR, attendance VARCHAR)\n\nQuestion: What was the loss of the game attended by 29,704?",
+      "expected": "SELECT loss FROM table_name_21 WHERE attendance = \"29,704\"",
+      "generated": "SELECT loss FROM table_name_21 WHERE attendance = \"29,704\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_27 (fumbles INTEGER, avg VARCHAR, yards VARCHAR)\n\nQuestion: What is the number of fumbles for the avg larger than 5.4, with yards smaller than 164?",
+      "expected": "SELECT AVG(fumbles) FROM table_name_27 WHERE avg > 5.4 AND yards < 164",
+      "generated": "SELECT SUM(fumbles) FROM table_name_27 WHERE avg > 5.4 AND yards < 164",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_72 (score VARCHAR, visitor VARCHAR)\n\nQuestion: Which Score has a Visitor of atlanta?",
+      "expected": "SELECT score FROM table_name_72 WHERE visitor = \"atlanta\"",
+      "generated": "SELECT score FROM table_name_72 WHERE visitor = \"atlanta\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_44 (romani VARCHAR, domari VARCHAR)\n\nQuestion: What is the Romani associated with a Domari of na?",
+      "expected": "SELECT romani FROM table_name_44 WHERE domari = \"na\"",
+      "generated": "SELECT romani FROM table_name_44 WHERE domari = \"na\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_35 (launch_complex VARCHAR, launcher VARCHAR, flights VARCHAR)\n\nQuestion: Which complex used the Soyuz (r) launcher to facilitate 14 orbital flights?",
+      "expected": "SELECT launch_complex FROM table_name_35 WHERE launcher = \"soyuz (r)\" AND flights = \"14 orbital\"",
+      "generated": "SELECT launch_complex FROM table_name_35 WHERE launcher = \"soyuz (r)\" AND flights = 14",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_41 (team VARCHAR, kit_manufacturer VARCHAR, captain VARCHAR)\n\nQuestion: What team has a kit manufacturer of Umbro and Eric Cantona as captain?",
+      "expected": "SELECT team FROM table_name_41 WHERE kit_manufacturer = \"umbro\" AND captain = \"eric cantona\"",
+      "generated": "SELECT team FROM table_name_41 WHERE kit_manufacturer = \"umbro\" AND captain = \"eric cantona\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_28232443_1 (year INTEGER, artist VARCHAR)\n\nQuestion: what was the first year that kid creole and the coconuts recorded with I Too Have Seen The Woods / Sire Records?",
+      "expected": "SELECT MIN(year) FROM table_28232443_1 WHERE artist = \"Kid Creole and the Coconuts\"",
+      "generated": "SELECT MIN(year) FROM table_28232443_1 WHERE artist = \"Kid Creole\" AND coconuts = \"I Too Have Seen The Woods / Sire Records\"",
+      "exact": false,
+      "valid": false
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_12 (goals INTEGER, rank VARCHAR, current_club VARCHAR, ratio VARCHAR)\n\nQuestion: Which Goals have a Current Club of real madrid, and a Ratio smaller than 1.08, and a Rank smaller than 5?",
+      "expected": "SELECT MAX(goals) FROM table_name_12 WHERE current_club = \"real madrid\" AND ratio < 1.08 AND rank < 5",
+      "generated": "SELECT SUM(goals) as goals FROM table_name_12 WHERE current_club = \"real madrid\" AND ratio < 1.08 AND rank < 5",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_17417383_6 (round_of_16 VARCHAR, quarterfinals VARCHAR, event VARCHAR)\n\nQuestion: Name the round 16 for did not advance and light flyweight",
+      "expected": "SELECT round_of_16 FROM table_17417383_6 WHERE quarterfinals = \"Did not advance\" AND event = \"Light flyweight\"",
+      "generated": "SELECT round_of_16 FROM table_17417383_6 WHERE quarterfinals = \"Did not advance\" AND event = \"Light Flyweight\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_7 (freq_currently VARCHAR, frequency VARCHAR)\n\nQuestion: Which freq currently has 0 684?",
+      "expected": "SELECT freq_currently FROM table_name_7 WHERE frequency = \"0 684\"",
+      "generated": "SELECT freq_currently FROM table_name_7 WHERE frequency = \"0 684\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_32 (team_1 VARCHAR, team_2 VARCHAR)\n\nQuestion: What is team one that has tp englebert for team 2?",
+      "expected": "SELECT team_1 FROM table_name_32 WHERE team_2 = \"tp englebert\"",
+      "generated": "SELECT team_1 FROM table_name_32 WHERE team_2 = \"tp englebert\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_80 (name VARCHAR, entered_office VARCHAR)\n\nQuestion: What is the name of the minister who has an entered office of entered office?",
+      "expected": "SELECT name FROM table_name_80 WHERE entered_office = \"entered office\"",
+      "generated": "SELECT name FROM table_name_80 WHERE entered_office = \"entered office\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_48 (pilot VARCHAR, weapon VARCHAR, date VARCHAR)\n\nQuestion: What is Pilot, when Weapon is \"35mm fire\", and when Date is \"4 May 1982\"?",
+      "expected": "SELECT pilot FROM table_name_48 WHERE weapon = \"35mm fire\" AND date = \"4 may 1982\"",
+      "generated": "SELECT pilot FROM table_name_48 WHERE weapon = \"35mm fire\" AND date = \"4 may 1982\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_16859758_1 (release_date VARCHAR, title VARCHAR)\n\nQuestion: When was \"Tell You When\" released?",
+      "expected": "SELECT release_date FROM table_16859758_1 WHERE title = \"Tell You When\"",
+      "generated": "SELECT release_date FROM table_16859758_1 WHERE title = \"Tell You When\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_92 (ihsaa_class VARCHAR, ihsaa_football_class VARCHAR, school VARCHAR)\n\nQuestion: What is the IHSAA class of Centerville, which plays IHSAA class AA football?",
+      "expected": "SELECT ihsaa_class FROM table_name_92 WHERE ihsaa_football_class = \"aa\" AND school = \"centerville\"",
+      "generated": "SELECT ihsaa_class FROM table_name_92 WHERE ihsaa_football_class = \"ihsaa class aa\" AND school = \"centerville\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_22 (president VARCHAR, date VARCHAR, year VARCHAR, location VARCHAR, type VARCHAR)\n\nQuestion: What is the President with a Location of justus lipsius building, brussels, and a Type with scheduled, and a Year larger than 2011, and a Date with 18\u201319 october?",
+      "expected": "SELECT president FROM table_name_22 WHERE location = \"justus lipsius building, brussels\" AND type = \"scheduled\" AND year > 2011 AND date = \"18\u201319 october\"",
+      "generated": "SELECT president FROM table_name_22 WHERE location = \"justus lipsius building, brussels\" AND type = \"scheduled\" AND year > 2011 AND date = \"18\u201319 october\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_20 (position VARCHAR, club_team VARCHAR)\n\nQuestion: What position does the player from the Miami University (CCHA) club team play?",
+      "expected": "SELECT position FROM table_name_20 WHERE club_team = \"miami university (ccha)\"",
+      "generated": "SELECT position FROM table_name_20 WHERE club_team = \"miami university (ccha)\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_6 (losses INTEGER, away VARCHAR, wins VARCHAR)\n\nQuestion: What is the highest number of losses that a team who had an away record of 1-6 and more than 4 wins had?",
+      "expected": "SELECT MAX(losses) FROM table_name_6 WHERE away = \"1-6\" AND wins > 4",
+      "generated": "SELECT MAX(losses) FROM table_name_6 WHERE away = \"1-6\" AND wins > 4",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_13 (date VARCHAR, result VARCHAR)\n\nQuestion: Tell me the date with result of won 1-0",
+      "expected": "SELECT date FROM table_name_13 WHERE result = \"won 1-0\"",
+      "generated": "SELECT date FROM table_name_13 WHERE result = \"won 1-0\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_16 (no_result VARCHAR, wins VARCHAR, losses VARCHAR, played VARCHAR)\n\nQuestion: Name the total number of no result for losses more than 1 and played of 38 and wins less than 19",
+      "expected": "SELECT COUNT(no_result) FROM table_name_16 WHERE losses > 1 AND played = 38 AND wins < 19",
+      "generated": "SELECT COUNT(no_result) FROM table_name_16 WHERE losses > 1 AND played = \"38\" AND wins < 19",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_25 (position VARCHAR, crewe_alexandra_career VARCHAR, goals VARCHAR)\n\nQuestion: What is the position when the Crewe Alexandra career is 1988\u20131990, with 31 goals?",
+      "expected": "SELECT position FROM table_name_25 WHERE crewe_alexandra_career = \"1988\u20131990\" AND goals = 31",
+      "generated": "SELECT position FROM table_name_25 WHERE crewe_alexandra_career = \"1988-1990\" AND goals = \"31\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_59 (italian VARCHAR, mexican VARCHAR)\n\nQuestion: What is the Italian word for the Mexican word frijol?",
+      "expected": "SELECT italian FROM table_name_59 WHERE mexican = \"frijol\"",
+      "generated": "SELECT italian FROM table_name_59 WHERE mexican = \"frijol\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_14 (score VARCHAR, december VARCHAR, record VARCHAR)\n\nQuestion: What's the Score that's got a listing of December that larger than 8 and Record of 25-8-3?",
+      "expected": "SELECT score FROM table_name_14 WHERE december > 8 AND record = \"25-8-3\"",
+      "generated": "SELECT score FROM table_name_14 WHERE december > 8 AND record = \"25-8-3\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_48 (set_2 VARCHAR, time VARCHAR, set_1 VARCHAR)\n\nQuestion: What is the score for set 2 when the time is 18:00 and the score of set 1 is 18\u201325?",
+      "expected": "SELECT set_2 FROM table_name_48 WHERE time = \"18:00\" AND set_1 = \"18\u201325\"",
+      "generated": "SELECT set_2 FROM table_name_48 WHERE time = \"18:00\" AND set_1 = \"18\u201325\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_1358608_2 (group VARCHAR, weight__kg_ VARCHAR)\n\nQuestion: What group info is available for the 56.5 kg weight?",
+      "expected": "SELECT group FROM table_1358608_2 WHERE weight__kg_ = \"56.5\"",
+      "generated": "SELECT COUNT(group) FROM table_1358608_2 WHERE weight__kg_ = \"56.5\"",
+      "exact": false,
+      "valid": false
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_1601792_3 (genre VARCHAR, station VARCHAR)\n\nQuestion: What is the genre for the hot fm station?",
+      "expected": "SELECT genre FROM table_1601792_3 WHERE station = \"Hot FM\"",
+      "generated": "SELECT genre FROM table_1601792_3 WHERE station = \"Hot FM\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_76 (team__number2 VARCHAR)\n\nQuestion: What is 1st Leg, when Team #2 is \"Emelec\"?",
+      "expected": "SELECT 1 AS st_leg FROM table_name_76 WHERE team__number2 = \"emelec\"",
+      "generated": "SELECT team__number2 FROM table_name_76 WHERE team__number2 = \"emelec\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_72 (loss INTEGER, name VARCHAR, long VARCHAR)\n\nQuestion: Which Loss has a Name of bullock, chris, and a Long smaller than 36?",
+      "expected": "SELECT SUM(loss) FROM table_name_72 WHERE name = \"bullock, chris\" AND long < 36",
+      "generated": "SELECT SUM(loss) FROM table_name_72 WHERE name = \"bullock\" AND name = \"Chris\" AND long < 36",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_71 (championships__years_ VARCHAR, club VARCHAR)\n\nQuestion: Which years did the Tampa Bay Storm win the Championships?",
+      "expected": "SELECT championships__years_ FROM table_name_71 WHERE club = \"tampa bay storm\"",
+      "generated": "SELECT championships__years_ FROM table_name_71 WHERE club = \"tampa bay storm\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_52 (year_made VARCHAR, class VARCHAR)\n\nQuestion: Name the year for hercules",
+      "expected": "SELECT year_made FROM table_name_52 WHERE class = \"hercules\"",
+      "generated": "SELECT year_made FROM table_name_52 WHERE class = \"hercules\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_6 (attendance INTEGER, result VARCHAR)\n\nQuestion: How many attendances have w 48-10 as the result?",
+      "expected": "SELECT SUM(attendance) FROM table_name_6 WHERE result = \"w 48-10\"",
+      "generated": "SELECT COUNT(attendance) FROM table_name_6 WHERE result = \"w 48-10\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_20 (name VARCHAR, roll VARCHAR, years VARCHAR, decile VARCHAR)\n\nQuestion: Which name has Years of 1\u20138, a Decile of 9, and a Roll smaller than 141?",
+      "expected": "SELECT name FROM table_name_20 WHERE years = \"1\u20138\" AND decile = 9 AND roll < 141",
+      "generated": "SELECT name FROM table_name_20 WHERE years = \"1-8\" AND decile = 9 AND roll < 141",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_23696862_6 (wsop_bracelets INTEGER)\n\nQuestion: What is the smallest amount of WSOP bracelets anyone had?",
+      "expected": "SELECT MIN(wsop_bracelets) FROM table_23696862_6",
+      "generated": "SELECT MIN(wsop_bracelets) FROM table_23696862_6",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_68 (organized_by VARCHAR, church_name VARCHAR)\n\nQuestion: Who organized Alston Church?",
+      "expected": "SELECT organized_by FROM table_name_68 WHERE church_name = \"alston church\"",
+      "generated": "SELECT organized_by FROM table_name_68 WHERE church_name = \"alston\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_3 (erp_w INTEGER, call_sign VARCHAR)\n\nQuestion: Which ERP W is the highest one that has a Call sign of w255bi?",
+      "expected": "SELECT MAX(erp_w) FROM table_name_3 WHERE call_sign = \"w255bi\"",
+      "generated": "SELECT MAX(erp_w) FROM table_name_3 WHERE call_sign = \"w255bi\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_79 (lost INTEGER, points VARCHAR)\n\nQuestion: What is the highest number of losses with 25 points?",
+      "expected": "SELECT MAX(lost) FROM table_name_79 WHERE points = 25",
+      "generated": "SELECT MAX(lost) FROM table_name_79 WHERE points = 25",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE Likes (student_id VARCHAR); CREATE TABLE Highschooler (name VARCHAR, id VARCHAR)\n\nQuestion: What is the name of the high schooler who has the greatest number of likes?",
+      "expected": "SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id = T2.id GROUP BY T1.student_id ORDER BY COUNT(*) DESC LIMIT 1",
+      "generated": "SELECT T2.name FROM Likes AS T1 JOIN Highschooler AS T2 ON T1.student_id = T2.id GROUP BY T1.student_id ORDER BY COUNT(*) DESC LIMIT 1",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_75 (team VARCHAR, kit_manufacturer VARCHAR, shirt_sponsor VARCHAR)\n\nQuestion: For which team did Adidas manufacture kits and TDK sponsor shirts?",
+      "expected": "SELECT team FROM table_name_75 WHERE kit_manufacturer = \"adidas\" AND shirt_sponsor = \"tdk\"",
+      "generated": "SELECT team FROM table_name_75 WHERE kit_manufacturer = \"adidas\" AND shirt_sponsor = \"tdk\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_77 (top_10 INTEGER, top_25 VARCHAR, top_5 VARCHAR, cuts_made VARCHAR)\n\nQuestion: What was the highest Top-10, when the Top-5 was greater than 3, when the Cuts made were 20, and when the Top-25 was more than 10?",
+      "expected": "SELECT MAX(top_10) FROM table_name_77 WHERE top_5 > 3 AND cuts_made = 20 AND top_25 > 10",
+      "generated": "SELECT MAX(top_10) FROM table_name_77 WHERE cuts_made > 3 AND top_5 > 3 AND top_25 > 10 AND top_10 = 20",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_2668352_5 (incumbent VARCHAR, district VARCHAR)\n\nQuestion: Who is every incumbent when Kentucky 2 is the district?",
+      "expected": "SELECT incumbent FROM table_2668352_5 WHERE district = \"Kentucky 2\"",
+      "generated": "SELECT incumbent FROM table_2668352_5 WHERE district = \"Kentucky 2\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_59 (shirt_sponsor VARCHAR, team VARCHAR)\n\nQuestion: Who was the shirt sponsor for the Blackburn Rovers?",
+      "expected": "SELECT shirt_sponsor FROM table_name_59 WHERE team = \"blackburn rovers\"",
+      "generated": "SELECT shirt_sponsor FROM table_name_59 WHERE team = \"blackburn rovers\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_57 (overall_place VARCHAR, yacht_name VARCHAR)\n\nQuestion: Which Overall place has a Yacht name of lg flatron?",
+      "expected": "SELECT overall_place FROM table_name_57 WHERE yacht_name = \"lg flatron\"",
+      "generated": "SELECT overall_place FROM table_name_57 WHERE yacht_name = \"lg flatron\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_98 (city VARCHAR, team VARCHAR)\n\nQuestion: Which City has the Bahawalpur Stags Team?",
+      "expected": "SELECT city FROM table_name_98 WHERE team = \"bahawalpur stags\"",
+      "generated": "SELECT city FROM table_name_98 WHERE team = \"bahawalpur stags\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_12584173_1 (population__glengallan_ INTEGER)\n\nQuestion: What is the maximum population size in the town of Glengallen?",
+      "expected": "SELECT MAX(population__glengallan_) FROM table_12584173_1",
+      "generated": "SELECT MAX(population__glengallan_) FROM table_12584173_1",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_48 (began_play VARCHAR, club VARCHAR)\n\nQuestion: When did the Rochester Rhinos begin to play?",
+      "expected": "SELECT began_play FROM table_name_48 WHERE club = \"rochester rhinos\"",
+      "generated": "SELECT began_play FROM table_name_48 WHERE club = \"rochester rhinos\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_21 (played INTEGER, points INTEGER)\n\nQuestion: What is the lowest number played with more than 30 points?",
+      "expected": "SELECT MIN(played) FROM table_name_21 WHERE points > 30",
+      "generated": "SELECT MIN(played) FROM table_name_21 WHERE points > 30",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_23 (opponents VARCHAR, year VARCHAR, team VARCHAR)\n\nQuestion: Which Opponents have a Year of 1998\u201399, and a Team of aston villa?",
+      "expected": "SELECT opponents FROM table_name_23 WHERE year = \"1998\u201399\" AND team = \"aston villa\"",
+      "generated": "SELECT opponents FROM table_name_23 WHERE year = \"1998-99\" AND team = \"aston villa\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_83 (capacity__thousands_of_metric_tons_ VARCHAR, operator VARCHAR)\n\nQuestion: What is the capacity of the mine that is operated by Cyprus Amax minerals?",
+      "expected": "SELECT capacity__thousands_of_metric_tons_ FROM table_name_83 WHERE operator = \"cyprus amax minerals\"",
+      "generated": "SELECT capacity__thousands_of_metric_tons_ FROM table_name_83 WHERE operator = \"cyprus amax minerals\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_90 (output VARCHAR, ir_leds VARCHAR)\n\nQuestion: What was the output with no IR LEDs?",
+      "expected": "SELECT output FROM table_name_90 WHERE ir_leds = \"no\"",
+      "generated": "SELECT output FROM table_name_90 WHERE ir_leds = \"no\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_74 (game VARCHAR, record VARCHAR, points VARCHAR)\n\nQuestion: How many games have a Record of 7\u20136\u20133, and Points smaller than 17?",
+      "expected": "SELECT COUNT(game) FROM table_name_74 WHERE record = \"7\u20136\u20133\" AND points < 17",
+      "generated": "SELECT COUNT(game) FROM table_name_74 WHERE record = \"7\u20136\u20133\" AND points < 17",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_1341423_20 (party VARCHAR, incumbent VARCHAR)\n\nQuestion: What party did incumbent Albert Wynn belong to?",
+      "expected": "SELECT party FROM table_1341423_20 WHERE incumbent = \"Albert Wynn\"",
+      "generated": "SELECT party FROM table_1341423_20 WHERE incumbent = \"Albert Wynn\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_88 (position INTEGER, drawn VARCHAR, lost VARCHAR, goal_difference VARCHAR)\n\nQuestion: what is the position when lot is less than 14, goal difference is +1 and drawn is more than 15?",
+      "expected": "SELECT SUM(position) FROM table_name_88 WHERE lost < 14 AND goal_difference = \"+1\" AND drawn > 15",
+      "generated": "SELECT SUM(position) FROM table_name_88 WHERE goal_difference = \"+1\" AND drawn < 15 AND lost > 14",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_25518547_2 (player VARCHAR, affiliation VARCHAR)\n\nQuestion: How many players have an affiliation with University of Maryland?",
+      "expected": "SELECT COUNT(player) FROM table_25518547_2 WHERE affiliation = \"University of Maryland\"",
+      "generated": "SELECT COUNT(player) FROM table_25518547_2 WHERE affiliation = \"University of Maryland\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_79 (wins INTEGER, cuts_made INTEGER)\n\nQuestion: How many wins of average has cuts made less than 0?",
+      "expected": "SELECT AVG(wins) FROM table_name_79 WHERE cuts_made < 0",
+      "generated": "SELECT SUM(wins) FROM table_name_79 WHERE cuts_made < 0",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_98 (notes VARCHAR, built VARCHAR)\n\nQuestion: What is the notes for the vehicle built in 1917?",
+      "expected": "SELECT notes FROM table_name_98 WHERE built = \"1917\"",
+      "generated": "SELECT notes FROM table_name_98 WHERE built = \"1917\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_81 (borough_or_a VARCHAR, \u203a_ VARCHAR, name_a VARCHAR)\n\nQuestion: what is the borough or A[\u203a] Census area when the Name A[\u203a] is jerome lake dam?",
+      "expected": "SELECT borough_or_a[\u203a_] AS _census_area FROM table_name_81 WHERE name_a[\u203a_] = \"jerome lake dam\"",
+      "generated": "SELECT borough_or_a FROM table_name_81 WHERE \u203a_ = \"jerome lake dam\" AND name_a = \"jerome lake dam\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_2 (league_a VARCHAR, years VARCHAR)\n\nQuestion: What is the League for 1952\u20131960?",
+      "expected": "SELECT league_a FROM table_name_2 WHERE years = \"1952\u20131960\"",
+      "generated": "SELECT league_a FROM table_name_2 WHERE years = \"1952\u20131960\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_98 (gold INTEGER, silver VARCHAR, sport VARCHAR)\n\nQuestion: I want the lowest Gold for silver being 2 and electronic sports",
+      "expected": "SELECT MIN(gold) FROM table_name_98 WHERE silver = 2 AND sport = \"electronic sports\"",
+      "generated": "SELECT MIN(gold) FROM table_name_98 WHERE silver = \"2\" AND sport = \"electronic sports\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_96 (platform VARCHAR, actual_version VARCHAR)\n\nQuestion: Which Platform has an Actual version of 0.8.29?",
+      "expected": "SELECT platform FROM table_name_96 WHERE actual_version = \"0.8.29\"",
+      "generated": "SELECT platform FROM table_name_96 WHERE actual_version = \"0.8.29\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_5 (date VARCHAR, away VARCHAR)\n\nQuestion: What is the Date with an Away that is broadview hawks?",
+      "expected": "SELECT date FROM table_name_5 WHERE away = \"broadview hawks\"",
+      "generated": "SELECT date FROM table_name_5 WHERE away = \"broadview hawks\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_52 (val_de_marne VARCHAR, seine_saint_denis VARCHAR)\n\nQuestion: WHAT IS Val-de-Marne WITH Seine-Saint-Denis of 4.0%?",
+      "expected": "SELECT val_de_marne FROM table_name_52 WHERE seine_saint_denis = \"4.0%\"",
+      "generated": "SELECT val_de_marne FROM table_name_52 WHERE seine_saint_denis = \"4.0%\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_2004733_2 (population__2000_ INTEGER, area__in_km_2__ VARCHAR)\n\nQuestion: How many people lived in the city which has 1.2530 km\u00b2 in the year 2000?",
+      "expected": "SELECT MAX(population__2000_) FROM table_2004733_2 WHERE area__in_km_2__ = \"1.2530\"",
+      "generated": "SELECT COUNT(population__2000_) FROM table_2004733_2 WHERE area__in_km_2__ = \"1.2530\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_28138035_15 (womens_singles VARCHAR, mens_singles VARCHAR)\n\nQuestion: Who won Womens Singles in the year that Ma Lin won Mens Singles?",
+      "expected": "SELECT womens_singles FROM table_28138035_15 WHERE mens_singles = \"Ma Lin\"",
+      "generated": "SELECT womens_singles FROM table_28138035_15 WHERE mens_singles = \"Ma Lin\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_1 (season INTEGER, winners VARCHAR, fourth_placed VARCHAR)\n\nQuestion: What season had Dalian Wanda as the winner with Yanbian Aodong winning 4th?",
+      "expected": "SELECT SUM(season) FROM table_name_1 WHERE winners = \"dalian wanda\" AND fourth_placed = \"yanbian aodong\"",
+      "generated": "SELECT SUM(season) FROM table_name_1 WHERE winners = \"dalian wanda\" AND fourth_placed = \"yanbian aodong\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE Person (job VARCHAR, age INTEGER)\n\nQuestion: What is average age for different job title?",
+      "expected": "SELECT AVG(age), job FROM Person GROUP BY job",
+      "generated": "SELECT AVG(age) FROM Person WHERE job = \"Average\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_90 (react INTEGER, rank VARCHAR, nationality VARCHAR, lane VARCHAR, time VARCHAR)\n\nQuestion: What's the smallest react of Zimbabwe, ranked after 1 in a lane after 3 and a time less than 20.3?",
+      "expected": "SELECT MIN(react) FROM table_name_90 WHERE lane > 3 AND time < 20.3 AND nationality = \"zimbabwe\" AND rank > 1",
+      "generated": "SELECT MIN(react) FROM table_name_90 WHERE nationality = \"zimbabwe\" AND rank > 1 AND lane = \"3\" AND time < 20.3",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_27366772_3 (population__2001_ INTEGER)\n\nQuestion: What is the highest population in 2001?",
+      "expected": "SELECT MAX(population__2001_) FROM table_27366772_3",
+      "generated": "SELECT MAX(population__2001_) FROM table_27366772_3",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_58 (debut VARCHAR, name VARCHAR)\n\nQuestion: What round was the debut of Scott Tunbridge?",
+      "expected": "SELECT debut FROM table_name_58 WHERE name = \"scott tunbridge\"",
+      "generated": "SELECT debut FROM table_name_58 WHERE name = \"scott tunbridge\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_9 (time_retired VARCHAR, laps VARCHAR, grid VARCHAR)\n\nQuestion: How much time is required for less than 35 laps and less than 10 grids?",
+      "expected": "SELECT time_retired FROM table_name_9 WHERE laps < 35 AND grid < 10",
+      "generated": "SELECT time_retired FROM table_name_9 WHERE laps < 35 AND grid < 10",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_7 (series VARCHAR, podiums VARCHAR, wins VARCHAR, points VARCHAR)\n\nQuestion: what is the series when wins is less than 3, points is 9 and podiums is 1?",
+      "expected": "SELECT series FROM table_name_7 WHERE wins < 3 AND points = \"9\" AND podiums = 1",
+      "generated": "SELECT series FROM table_name_7 WHERE wins < 3 AND points = 9 AND podiums = 1",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_21 (class VARCHAR, facility_id VARCHAR)\n\nQuestion: What is the class of facility ID 150935?",
+      "expected": "SELECT class FROM table_name_21 WHERE facility_id = 150935",
+      "generated": "SELECT class FROM table_name_21 WHERE facility_id = \"150935\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_10528691_4 (maximum_memory VARCHAR, discontinued VARCHAR)\n\nQuestion: What is the maximum memory for the model discontinued in November 2001?",
+      "expected": "SELECT maximum_memory FROM table_10528691_4 WHERE discontinued = \"November 2001\"",
+      "generated": "SELECT maximum_memory FROM table_10528691_4 WHERE discontinued = \"November 2001\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_27721131_6 (score VARCHAR, high_points VARCHAR)\n\nQuestion: What was the score when andray blatche , al thornton (20) had the high points?",
+      "expected": "SELECT score FROM table_27721131_6 WHERE high_points = \"Andray Blatche , Al Thornton (20)\"",
+      "generated": "SELECT score FROM table_27721131_6 WHERE high_points = \"Andray Blatche, Al Thornton (20)\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_86 (ratings VARCHAR, year VARCHAR, lap_by_lap VARCHAR)\n\nQuestion: When the Year is smaller than 2004, and Mike Joy is the Lap-by-lap, what are the Ratings?",
+      "expected": "SELECT ratings FROM table_name_86 WHERE year < 2004 AND lap_by_lap = \"mike joy\"",
+      "generated": "SELECT ratings FROM table_name_86 WHERE year < 2004 AND mike_joy = \"lap_by_lap\"",
+      "exact": false,
+      "valid": false
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_15893020_2 (overs VARCHAR, player VARCHAR)\n\nQuestion: How many overs did Oliver Hannon-Dalby have?",
+      "expected": "SELECT overs FROM table_15893020_2 WHERE player = \"Oliver Hannon-Dalby\"",
+      "generated": "SELECT COUNT(overs) FROM table_15893020_2 WHERE player = \"Oliver Hannon-Dalby\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_35 (score_in_the_final VARCHAR, date VARCHAR, opponent_in_the_final VARCHAR)\n\nQuestion: What was the Score in the Final against Opponent in the Final Manuel Orantes, prior to 1978?",
+      "expected": "SELECT score_in_the_final FROM table_name_35 WHERE date < 1978 AND opponent_in_the_final = \"manuel orantes\"",
+      "generated": "SELECT score_in_the_final FROM table_name_35 WHERE date < \"1978\" AND opponent_in_the_final = \"manuel orantes\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_27704187_11 (location_attendance VARCHAR, game VARCHAR)\n\nQuestion: Where did they play and how many attended game number 75?",
+      "expected": "SELECT location_attendance FROM table_27704187_11 WHERE game = 75",
+      "generated": "SELECT location_attendance FROM table_27704187_11 WHERE game = \"Game Number 75\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_68 (area_in_km\u00b2 INTEGER, original_name VARCHAR, number_of_settlements_and_villages VARCHAR)\n\nQuestion: Kecamatan Bogor Timur has more than 6 villages, what is the area in km\u00b2?",
+      "expected": "SELECT SUM(area_in_km\u00b2) FROM table_name_68 WHERE original_name = \"kecamatan bogor timur\" AND number_of_settlements_and_villages > 6",
+      "generated": "SELECT SUM(area_in_km\u00b2) FROM table_name_68 WHERE original_name = \"kedamancan bogor timur\" AND number_of_settlements_and_villages > 6",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE list (grade VARCHAR, classroom VARCHAR)\n\nQuestion: Find the grade studying in room 105.",
+      "expected": "SELECT DISTINCT grade FROM list WHERE classroom = 105",
+      "generated": "SELECT grade FROM list WHERE classroom = \"Room 105\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_19810459_1 (result VARCHAR, background VARCHAR)\n\nQuestion: What was the result for the contestant whose background was as a business major?",
+      "expected": "SELECT result FROM table_19810459_1 WHERE background = \"Business major\"",
+      "generated": "SELECT result FROM table_19810459_1 WHERE background = \"As a Business Major\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_72 (year INTEGER, nation_represented VARCHAR)\n\nQuestion: What is the latest result where a person from the Philippines won?",
+      "expected": "SELECT MAX(year) FROM table_name_72 WHERE nation_represented = \"philippines\"",
+      "generated": "SELECT MAX(year) FROM table_name_72 WHERE nation_represented = \"philippines\" AND year > 1900",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_8 (result VARCHAR, incumbent VARCHAR)\n\nQuestion: When David E. Finley was the incumbent what was the result?",
+      "expected": "SELECT result FROM table_name_8 WHERE incumbent = \"david e. finley\"",
+      "generated": "SELECT result FROM table_name_8 WHERE incumbent = \"david e. finley\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_70 (score INTEGER, place VARCHAR, player VARCHAR)\n\nQuestion: What is the lowest score that Bob Tway get when he placed t5?",
+      "expected": "SELECT MIN(score) FROM table_name_70 WHERE place = \"t5\" AND player = \"bob tway\"",
+      "generated": "SELECT MIN(score) FROM table_name_70 WHERE place = \"t5\" AND player = \"bob tway\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_64 (crowd INTEGER, away_team VARCHAR)\n\nQuestion: What was the crowd population for Footscray as an away team?",
+      "expected": "SELECT MAX(crowd) FROM table_name_64 WHERE away_team = \"footscray\"",
+      "generated": "SELECT SUM(crowd) FROM table_name_64 WHERE away_team = \"footscray\"",
+      "exact": false,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_21 (class VARCHAR, frequency_mhz VARCHAR, call_sign VARCHAR)\n\nQuestion: Which Class has a Frequency MHz larger than 91.7, and a Call sign of k272ec?",
+      "expected": "SELECT class FROM table_name_21 WHERE frequency_mhz > 91.7 AND call_sign = \"k272ec\"",
+      "generated": "SELECT class FROM table_name_21 WHERE frequency_mhz > 91.7 AND call_sign = \"k272ec\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_28 (opponent_number VARCHAR, attendance VARCHAR)\n\nQuestion: Who was the opponent when the attendance was 87,453?",
+      "expected": "SELECT opponent_number FROM table_name_28 WHERE attendance = \"87,453\"",
+      "generated": "SELECT opponent_number FROM table_name_28 WHERE attendance = \"87,453\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_64 (airport VARCHAR, city VARCHAR)\n\nQuestion: What is the Airport in Oslo?",
+      "expected": "SELECT airport FROM table_name_64 WHERE city = \"oslo\"",
+      "generated": "SELECT airport FROM table_name_64 WHERE city = \"oslo\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_36 (race VARCHAR, circuit VARCHAR, length VARCHAR)\n\nQuestion: Which race was on the Las Vegas Motor Speedway for 2 hours?",
+      "expected": "SELECT race FROM table_name_36 WHERE circuit = \"las vegas motor speedway\" AND length = \"2 hours\"",
+      "generated": "SELECT race FROM table_name_36 WHERE circuit = \"las vegas motor speedway\" AND length = \"2 hours\"",
+      "exact": true,
+      "valid": true
+    },
+    {
+      "question": "Schema:\nCREATE TABLE table_name_74 (rank INTEGER, team VARCHAR, time VARCHAR)\n\nQuestion: Team of honda 250cc, and a Time of 31\u2019 03.093 has what lowest rank?",
+      "expected": "SELECT MIN(rank) FROM table_name_74 WHERE team = \"honda 250cc\" AND time = \"31\u2019 03.093\"",
+      "generated": "SELECT MIN(rank) FROM table_name_74 WHERE team = \"honda\" AND time = \"31' 03.093\"",
+      "exact": false,
+      "valid": true
+    }
+  ]
+}
